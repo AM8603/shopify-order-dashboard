@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CartoMarto - Inventory Scanner</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="scanner.css">
+  <script src="https://cdn.jsdelivr.net/npm/quagga/dist/quagga.min.js"></script>
+</head>
+<body>
+  <div class="scanner-container">
+    <header class="scanner-header">
+      <h1><i class="fas fa-barcode"></i> Inventory Scanner</h1>
+      <div class="connection-status">
+        <span id="connection-indicator" class="disconnected"></span>
+        <span id="connection-text">Disconnected</span>
+      </div>
+    </header>
+
+    <div class="scanner-main">
+      <div class="video-container">
+        <div id="interactive" class="viewport"></div>
+        <div class="scan-overlay">
+          <div class="scan-line"></div>
+        </div>
+      </div>
+
+      <div class="scanner-controls">
+        <div class="scanner-input">
+          <input type="text" id="barcode-input" placeholder="Scan or enter barcode (e.g., DD94320)" autocomplete="off">
+          <button id="manual-submit" class="btn"><i class="fas fa-check"></i></button>
+        </div>
+
+        <div class="status-selector">
+          <select id="inventory-status">
+            <option value="pick">Pick</option>
+            <option value="pack">Pack</option>
+            <option value="pending">Pending</option>
+            <option value="returned_received">Returned</option>
+          </select>
+        </div>
+
+        <button id="start-scan" class="btn btn-primary">
+          <i class="fas fa-camera"></i> Start Scanner
+        </button>
+        <button id="stop-scan" class="btn btn-secondary" disabled>
+          <i class="fas fa-stop"></i> Stop Scanner
+        </button>
+      </div>
+    </div>
+
+    <div class="scan-results">
+      <h3>Recent Scans</h3>
+      <div id="results-list" class="results-list">
+        <div class="empty-state">
+          <i class="fas fa-barcode"></i>
+          <p>No scans yet. Scan a barcode to begin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Corrected script path below -->
+  <script src="/Scanner/scanner.js"></script>
+</body>
+</html>
